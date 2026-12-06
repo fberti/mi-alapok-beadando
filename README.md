@@ -5,8 +5,9 @@
 ## Kép közelítése háromszögekkel - genetikus algoritmus használatával
 
 A program egy genetikus algoritmussal közelít egy célképet
-(`celkep/coffee_64.png`) félig átlátszó háromszögekből. A fitnesz `1 − RMSE/255`,  
-ahol az RMSE (*négyzetes középhiba*)  a kirajzolt kép és a célkép eltérése. Az algoritmus részei:  
+(`celkep/coffee_64.png`) félig átlátszó háromszögekből. 
+
+A fitnesz `1 − RMSE/255`, ahol az RMSE (*négyzetes középhiba*)  a kirajzolt kép és a célkép eltérése. Az algoritmus részei:  
 versenyszelekció, egyenletes keresztezés, Gauss-mutáció és elitizmus.
 
 ### Dokumentáció
@@ -17,7 +18,7 @@ Az előírások szerinti dokumentáció a `docs/` könyvtárban található.
 
 FELHŐBEN
 
-Bejelentkezés után futtatható:
+Előnézet, majd bejelentkezés után futtatható:
 
 [https://molab.marimo.io/github/fberti/mi-alapok-beadando/blob/master/haromszog_ga.py](https://molab.marimo.io/github/fberti/mi-alapok-beadando/blob/master/haromszog_ga.py)
 
@@ -47,7 +48,7 @@ uvx marimo edit --sandbox haromszog_ga.py
 
 A notebook végén lévő kísérleteket a „Kísérletek futtatása” gomb indítja. Az első futás kb. 2 perc, utána az eredmények a `__marimo__/cache` mappából azonnal betöltődnek.
 
-Sima scriptként (a kísérletek is lefutnak):
+Futtatás sima scriptként (a kísérletek is lefutnak):
 
 ```
 uv run haromszog_ga.py
