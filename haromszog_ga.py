@@ -18,6 +18,8 @@ with app.setup:
     import numpy as np
     import numpy.typing as npt
     from PIL import Image, ImageDraw
+    import io
+    import urllib.request
 
 
 @app.cell(hide_code=True)
@@ -118,13 +120,20 @@ def genetikus_algoritmus(cel, hatter, haromszog, pop, generacio, mut_rata, szigm
 
 @app.cell
 def _():
-    konyvtar = mo.notebook_dir()
-    assert konyvtar is not None, "Nem állapítható meg a notebook könyvtára"
-
-    cel = np.asarray(
-        Image.open(konyvtar / "celkep" / "coffee_64.png").convert("RGB"),
-        dtype=np.float32,
+    # Githubról jön a kép, ha nincs meg helyben
+    CELKEP_URL = (
+        "https://raw.githubusercontent.com/fberti/mi-alapok-beadando/"
+        "main/celkep/coffee_64.png"
     )
+    _konyvtar = mo.notebook_dir()
+    _helyi = _konyvtar / "celkep" / "coffee_64.png" if _konyvtar else None
+    if _helyi is not None and _helyi.exists():
+        _forras = _helyi
+    else:
+        with urllib.request.urlopen(CELKEP_URL, timeout=15) as _valasz:
+            _forras = io.BytesIO(_valasz.read())
+
+    cel = np.asarray(Image.open(_forras).convert("RGB"), dtype=np.float32)
 
     _r, _g, _b = (int(c) for c in cel.mean(axis=(0, 1)))  # a célkép átlagszíne
     hatter = (_r, _g, _b)
