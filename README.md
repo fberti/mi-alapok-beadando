@@ -1,5 +1,4 @@
-![Open in molab](https://molab.marimo.io/molab-shield.svg)
-
+[![Open in molab](https://molab.marimo.io/molab-shield.svg)](https://molab.marimo.io/github/fberti/mi-alapok-beadando/blob/master/haromszog_ga.py)
 # Mesterséges Intelligencia Alapjai - beadandó feladat
 
 ## Kép közelítése háromszögekkel - genetikus algoritmus használatával
